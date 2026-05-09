@@ -1,5 +1,18 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Navbar from "@/components/shared/Navbar";
+import About from "@/components/shared/About";
+import Skills from "@/components/shared/Skills";
+import MyProject from "@/components/shared/MyProject";
+import MyService from "@/components/shared/MyService";
+import MyExperience from "@/components/shared/MyExperience";
+import MyContact from "@/components/shared/MyContact";
+import Footer from "@/components/shared/Footer";
+
+
+
+
+
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -22,7 +35,18 @@ export default function RootLayout({ children }) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body >
+        <Navbar></Navbar>
+         
+        {children}
+        <About></About>
+        <Skills></Skills>
+        <MyProject></MyProject>
+        <MyService></MyService>
+        <MyExperience></MyExperience>
+        <MyContact></MyContact>
+        <Footer></Footer>
+        </body>
     </html>
   );
 }
